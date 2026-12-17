@@ -2,6 +2,19 @@
 
 Le dictionnaire complet des variables est disponible dans [`data_dictionary.md`](credit-risk-scoring-with-logistic-regression/data_dictionary.md). Il indique, pour chaque colonne, sa signification métier et si elle est candidate, à exclure ou réservée à l'entraînement.
 
+## Modèles de référence
+
+Deux premiers modèles ont été entraînés sur les **70 638 lignes étiquetées** :
+
+| Modèle | ROC-AUC | Average precision | Balanced accuracy |
+|---|---:|---:|---:|
+| RidgeClassifier | 0.6891 | 0.1206 | 0.6341 |
+| Régression logistique | 0.6860 | 0.1209 | 0.6319 |
+
+Le script reproductible est [`train_baselines.py`](credit-risk-scoring-with-logistic-regression/train_baselines.py) et le rapport détaillé est [`baseline_report.json`](credit-risk-scoring-with-logistic-regression/artifacts/baseline_report.json). Les modèles sauvegardés se trouvent dans le dossier `artifacts`.
+
+Ces résultats sont une première référence. Ridge est légèrement meilleur selon le ROC-AUC, tandis que la régression logistique est légèrement meilleure selon l'average precision ; le choix final dépendra de la métrique officielle de la compétition et du seuil de décision retenu.
+
 ## QUID de la compétition
 
 ### Q — Question : prédire quoi, pour quel usage ?
