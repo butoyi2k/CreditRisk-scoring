@@ -15,6 +15,16 @@ Le script reproductible est [`train_baselines.py`](credit-risk-scoring-with-logi
 
 Ces résultats sont une première référence. Ridge est légèrement meilleur selon le ROC-AUC, tandis que la régression logistique est légèrement meilleure selon l'average precision ; le choix final dépendra de la métrique officielle de la compétition et du seuil de décision retenu.
 
+### Régression logistique finale
+
+Une recherche rapide de régularisation (`C=0.1` et `C=1.0`) a retenu `C=0.1` selon le ROC-AUC (0.6895 contre 0.6894). Le modèle final a ensuite été réentraîné sur les **70 638 lignes étiquetées** et a produit **20 000 prédictions** pour `data_to_score.csv`.
+
+- Modèle final : [`logistic_regression_final.joblib`](credit-risk-scoring-with-logistic-regression/artifacts/logistic_regression_final.joblib)
+- Prédictions Kaggle : [`submission_logistic.csv`](credit-risk-scoring-with-logistic-regression/artifacts/submission_logistic.csv)
+- Rapport : [`final_logistic_report.json`](credit-risk-scoring-with-logistic-regression/artifacts/final_logistic_report.json)
+
+Le devoir demande au moins **0,745 AUC**. Le modèle logistique de référence (0,6895) et la variante avec ratios métier et transformations non linéaires (environ 0,6948 AUC) sont donc encore insuffisants pour ce seuil. Ces scores doivent rester des références ; il faut poursuivre l'amélioration avant la soumission finale, probablement avec une sélection/ingénierie de variables plus poussée ou un modèle non linéaire si le règlement l'autorise.
+
 ## QUID de la compétition
 
 ### Q — Question : prédire quoi, pour quel usage ?

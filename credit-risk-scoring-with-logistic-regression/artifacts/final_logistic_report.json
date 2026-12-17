@@ -1,0 +1,36 @@
+{
+  "split": "80% train / 20% validation, stratified, random_state=42",
+  "n_labeled": 70638,
+  "n_scored": 20000,
+  "best_C_by_roc_auc": 0.01,
+  "validation_tuning": [
+    {
+      "C": 0.001,
+      "roc_auc": 0.6902897238008817,
+      "average_precision": 0.1216343884178221
+    },
+    {
+      "C": 0.01,
+      "roc_auc": 0.6910265997349926,
+      "average_precision": 0.12257517195375893
+    },
+    {
+      "C": 0.1,
+      "roc_auc": 0.6895262425354844,
+      "average_precision": 0.12236779602883986
+    },
+    {
+      "C": 1.0,
+      "roc_auc": 0.6894258762167695,
+      "average_precision": 0.12223305392322889
+    },
+    {
+      "C": 10.0,
+      "roc_auc": 0.6891257864283636,
+      "average_precision": 0.12213572837754208
+    }
+  ],
+  "prediction_min": 7.895804055047431e-05,
+  "prediction_max": 0.9999999955674386,
+  "prediction_mean": 0.4862433495135393
+}
